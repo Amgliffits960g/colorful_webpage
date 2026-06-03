@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gliffits Assignment (colors)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="h-screen w-screen overflow-hidden flex">
+
+    <div id="blue1" class="flex-1 flex flex-col justify-center items-center cursor-pointer" onclick="copyColor('blue1')">
+        <span class="text-2xl font-bold tracking-wider"></span>
+    </div>
+    <div id="blue2" class="flex-1 flex flex-col justify-center items-center cursor-pointer" onclick="copyColor('blue2')">
+        <span class="text-2xl font-bold tracking-wider"></span>
+    </div>
+    <div id="blue3" class="flex-1 flex flex-col justify-center items-center cursor-pointer" onclick="copyColor('blue3')">
+        <span class="text-2xl font-bold tracking-wider"></span>
+    </div>
+    <div id="blue4" class="flex-1 flex flex-col justify-center items-center cursor-pointer" onclick="copyColor('blue4')">
+        <span class="text-2xl font-bold tracking-wider"></span>
+    </div>
+    <div id="blue5" class="flex-1 flex flex-col justify-center items-center cursor-pointer" onclick="copyColor('blue5')">
+        <span class="text-2xl font-bold tracking-wider"></span>
+    </div>
+    <div id="blue6" class="flex-1 flex flex-col justify-center items-center cursor-pointer" onclick="copyColor('blue6')">
+        <span class="text-2xl font-bold tracking-wider"></span>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-800 text-white px-4 py-2 rounded-lg opacity-0 transition-opacity duration-300 pointer-events-none">
+        Copied to clipboard!
+    </div>
+
+    <script>
+        function getRandomColor() {
+            return Math.floor(Math.random()*16777215).toString(16).toUpperCase().padStart(6, '0');
+        }
+
+        function generatePalette() {
+            for (let i = 1; i <= 6; i++) {
+                const el = document.getElementById('blue' + i);
+                const newColor = getRandomColor();
+                el.style.backgroundColor = '#' + newColor;
+                
+                const span = el.getElementsByTagName('span')[0];
+                span.innerText = newColor;
+                
+                // Adjust text color based on brightness
+                const isLight = parseInt(newColor, 16) > 0x888888;
+                el.classList.add(isLight ? 'text-black' : 'text-white');
+                el.classList.remove(isLight ? 'text-white' : 'text-black');
+            }
+        }
+
+        function copyColor(id) {
+            const element = document.getElementById(id);
+            const hex = element.getElementsByTagName('span')[0].innerText;
+            navigator.clipboard.writeText('#' + hex).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+                setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0');
+                }, 2000);
+            });
+        }
+
+        // Trigger palette generation on any key press
+        document.addEventListener('keydown', () => {
+            generatePalette();
+        });
+
+        // Initialize on load
+        generatePalette();
+    </script>
+</body>
+</html>
